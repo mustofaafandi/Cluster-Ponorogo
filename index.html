@@ -1,6 +1,7 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Indeks Peta KMZ</title>—
+<!DOCTYPE html> <html lang="en"> <head> <meta charset="UTF-8"> <meta name="viewport" content="width=device-width, initial-scale=1.0"> <title>JSON Search Page</title> <style> body { font-family: Arial, sans-serif; margin: 40px; background-color: #f9f9f9; color: #333; } .container { max-width: 600px; margin: 0 auto; background: #fff; padding: 20px; border-radius: 8px; box-shadow: 0 2px 4px rgba(0,0,0,0.1); } input[type="text"] { width: 100%; padding: 10px; font-size: 16px; border: 1px solid #ccc; border-radius: 4px; box-sizing: border-box; margin-bottom: 20px; } ul { list-style-type: none; padding: 0; } li { padding: 10px; border-bottom: 1px solid #eee; } li:last-child { border-bottom: none; } .highlight { font-weight: bold; } </style> </head> <body> <div class="container"> <h2>JSON Search</h2> <input type="text" id="searchBar" placeholder="Type to search items..." onkeyup="searchJSON()"> <ul id="resultsList"></ul> </div>
+<script> const jsonData = [ { "name": "Apple", "category": "Fruit", "price": "$1.20" }, { "name": "Banana", "category": "Fruit", "price": "$0.80" }, { "name": "Carrot", "category": "Vegetable", "price": "$0.50" }, { "name": "Broccoli", "category": "Vegetable", "price": "$1.50" }, { "name": "Chicken", "category": "Meat", "price": "$5.00" } ];
+function searchJSON() { const input = document.getElementById('searchBar').value.toLowerCase(); const resultsList = document.getElementById('resultsList'); resultsList.innerHTML = '';
+if (input.trim() === '') return;
+const filteredData = jsonData.filter(item => item.name.toLowerCase().includes(input) || item.category.toLowerCase().includes(input) );
+if (filteredData.length === 0) { resultsList.innerHTML = '<li>No results found</li>'; return; }
+filteredData.forEach(item => { const li = document.createElement('li'); li.innerHTML = <span class="highlight">${item.name}</span> - ${item.category} (${item.price}); resultsList.appendChild(li); }); } </script> </body> </html>
